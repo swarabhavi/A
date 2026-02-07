@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For the Love of my Life ♡</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: #0a0a12;
+      color: #eaeaea;
+      overflow: hidden;
+    }
+
+    /* VISION BOARD BACKGROUND */
+    /* 
+    ====================================================================
+    YOUR MOODBOARD IMAGE SETUP:
+    Make sure your image file is in an "Images" folder next to this HTML file.
+    The path should be: Images/YourImageName.png
+    ====================================================================
+    */
+    .vision-board {
+      position: fixed;
+      inset: 0;
+      background-color: #130c07;
+      /* Change this to your moodboard image path */
+      background-image: url('Images/moodboard.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: brightness(0.8);
+      pointer-events: none;
+      z-index: 0;
+      animation: slowZoom 25s ease-in-out infinite alternate;
+    }
+
+    @keyframes slowZoom {
+      from { transform: scale(1); }
+      to { transform: scale(1.08); }
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      position: relative;
+      z-index: 5;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 580px;
+      background: linear-gradient(135deg, 
+        rgba(255, 248, 240, 0.12), 
+        rgba(255, 235, 220, 0.08));
+      backdrop-filter: blur(40px) saturate(180%);
+      border-radius: 24px;
+      padding: 3rem 2.5rem;
+      box-shadow: 
+        0 40px 100px rgba(0, 0, 0, 0.8),
+        0 0 0 1px rgba(255, 235, 220, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      text-align: center;
+      animation: fadeIn 0.8s ease;
+      position: relative;
+      z-index: 6;
+    }
+
+    @keyframes fadeIn {
+      from { 
+        opacity: 0; 
+        transform: translateY(30px) scale(0.95); 
+      }
+      to { 
+        opacity: 1; 
+        transform: translateY(0) scale(1); 
+      }
+    }
+
+    h1 {
+      font-weight: 600;
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #ffc9c9, #fca2a2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .question-number {
+      display: inline-block;
+      background: linear-gradient(135deg, #7ed5ef, #ff9a9e);
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+      color: #3a2817;
+      box-shadow: 0 4px 15px rgba(255, 184, 140, 0.3);
+      animation: badgePulse 3s ease-in-out infinite;
+    }
+
+    @keyframes badgePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    p {
+      opacity: 0.95;
+      line-height: 1.7;
+      font-size: 1.15rem;
+      color: #f4daba;
+      margin-bottom: 2rem;
+    }
+
+    .buttons {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    button {
+      padding: 1rem 1.5rem;
+      border-radius: 16px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 500;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      width: 100%;
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    button:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    button:active {
+      transform: translateY(-1px) scale(0.98);
+    }
+
+    .yes {
+      background: linear-gradient(135deg, #7ed5ef, #a8e6f5);
+      color: #3a2817;
+      border: 2px solid rgba(255, 235, 220, 0.3);
+      font-weight: 600;
+    }
+
+    .yes:hover {
+      box-shadow: 0 8px 35px rgba(255, 184, 140, 0.5);
+      transform: translateY(-3px) scale(1.02);
+      background: linear-gradient(135deg, #6cc9e3, #9bddf0);
+    }
+
+    .no {
+      background: rgba(40, 35, 40, 0.8);
+      color: #aaa;
+      position: relative;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.2s ease;
+    }
+
+    .no:hover {
+      background: rgba(50, 45, 50, 0.8);
+    }
+
+    /* PROGRESS BAR */
+    .progress-container {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 235, 220, 0.15);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #7ed5ef, #ff9a9e, #fad0c4);
+      width: 0%;
+      transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(255, 184, 140, 0.4);
+    }
+
+    /* CELEBRATION */
+    .celebration {
+      animation: celebrateFade 0.6s ease;
+    }
+
+    @keyframes celebrateFade {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .celebration h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hearts {
+      font-size: 3rem;
+      margin: 1.5rem 0;
+      animation: heartFloat 2s ease-in-out infinite;
+    }
+
+    @keyframes heartFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-8px) rotate(-5deg); }
+      50% { transform: translateY(-12px) rotate(0deg); }
+      75% { transform: translateY(-8px) rotate(5deg); }
+    }
+
+    /* SPOTIFY EMBED */
+    .spotify-container {
+      width: 100%;
+      max-width: 580px;
+      margin-top: 2rem;
+    }
+
+    .spotify {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 235, 220, 0.1);
+      animation: fadeIn 0.8s ease 0.6s both;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      .card {
+        padding: 2rem 1.5rem;
+      }
+      
+      h1 {
+        font-size: 1.6rem;
+      }
+      
+      p {
+        font-size: 1rem;
+      }
+      
+      button {
+        padding: 0.75rem 1.5rem;
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Background Layers -->
+  <div class="vision-board"></div>
+  <div class="overlay"></div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <div class="card" id="card">
+      <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div class="question-number" id="questionNum">Question 1</div>
+      <h1 id="questionText">Ready for a quick quiz?</h1>
+      <p id="subText">Let's see where this takes us...</p>
+
+      <div class="buttons" id="optionsContainer" style="display: flex; justify-content: center;">
+        <button class="yes" onclick="next()">Yes 🫶</button>
+        <button class="no" id="startNoBtn">No</button>
+      </div>
+    </div>
+
+    <!-- Spotify stays here so it's always visible -->
+    <div class="spotify-container">
+      <div class="spotify">
+        <iframe
+          style="border-radius:12px"
+          src="https://open.spotify.com/embed/playlist/73JUCITneD5TqTTigOIt3A?utm_source=generator&theme=0"
+          width="100%"
+          height="152"
+          frameborder="0"
+          allowfullscreen=""
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      { q: "Which city would you like to live in?", sub: "(with me ofc)", options: ["New York 🗽", "London 🏙️", "Baltimore 🏥", "Singapore 🌆"] },
+      { q: "What would you like to do in your free time?", sub: "Besides the obvious...", options: ["Binge watch shows 📺", "Long bath in a bathtub 🛁", "Reading together 📖", "Playing Minecraft 🎮"] },
+      { q: "What would we watch when we're bored?", sub: "Choose wisely...", options: ["Grey's Anatomy 🩺", "Percy Jackson ⚡", "Harry Potter 🪄", "B99 👮‍♀️"] },
+      { q: "Which franchise would we follow religiously?", sub: "This matters!", options: ["Marvel 🦸‍♂️", "Disney 🏰", "Pixar 🎈", "DC 🦇"] },
+      { q: "What cuisine would you like to order in?", sub: "I'm getting hungry...", options: ["Italian 🍝", "Chinese 🥡", "Japanese 🍜", "American (MCDONALDS) 🍔"] },
+      { q: "What kind of house would you like to live in?", sub: "Dream big!", options: ["Penthouse 🌃", "Normal house 🏡", "Loft apartment 🏢", "Brownstone 🪨"] },
+      { q: "Which pet would you want to have?", sub: "Our future child!", options: ["DOGG 🐕", "Cat 🐱", "Snake (ew) 🐍", "Hamster 🐹"] },
+      { q: "What kind of dates would you want every week?", sub: "Let's make it a tradition...", options: ["Solve a murder mystery 🔍", "Go out for dinner 🍽️", "Escape room 🔐", "Bowling 🎳"] },
+      { q: "What would be your ideal day off?", sub: "Almost there...", options: ["Go to the beach 🏖️", "Hang out at arcade 🕹️", "Sleep in and chill 😴", "Visit a new place 🗺️"] },
+    ];
+
+    let currentIndex = 0;
+
+    // Initialize first page no button
+    document.addEventListener('DOMContentLoaded', function() {
+      const startNoBtn = document.getElementById("startNoBtn");
+      if (startNoBtn) {
+        startNoBtn.addEventListener("mouseover", () => {
+          const x = (Math.random() - 0.5) * 250;
+          const y = (Math.random() - 0.5) * 180;
+          startNoBtn.style.transform = `translate(${x}px, ${y}px) scale(0.7)`;
+        });
+
+        startNoBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          alert("Nice try! But that's not an option here 🫶");
+          const x = (Math.random() - 0.5) * 300;
+          const y = (Math.random() - 0.5) * 200;
+          startNoBtn.style.transform = `translate(${x}px, ${y}px) scale(0.5)`;
+        });
+      }
+    });
+
+    function next() {
+      currentIndex++;
+      const progress = ((currentIndex + 1) / (questions.length + 1)) * 100;
+      document.getElementById("progressBar").style.width = progress + "%";
+
+      if (currentIndex < questions.length) {
+        const question = questions[currentIndex];
+        document.getElementById("questionNum").innerText = "Question " + (currentIndex + 1);
+        document.getElementById("questionText").innerText = question.q;
+        document.getElementById("subText").innerText = question.sub;
+        
+        // Update buttons with options
+        const container = document.getElementById("optionsContainer");
+        container.innerHTML = '';
+        question.options.forEach(option => {
+          const btn = document.createElement('button');
+          btn.className = 'yes';
+          btn.textContent = option;
+          btn.onclick = next;
+          container.appendChild(btn);
+        });
+      } else {
+        showFinalQuestion();
+      }
+    }
+
+    function showFinalQuestion() {
+      document.getElementById("progressBar").style.width = "100%";
+      
+      const card = document.getElementById("card");
+      card.innerHTML = `
+        <div class="progress-container">
+          <div class="progress-bar" style="width: 100%;"></div>
+        </div>
+        
+        <div class="question-number">Question 10</div>
+        <div class="hearts">🫶</div>
+        <h1>Will you be my Valentine?</h1>
+        <p>This is the one that matters...</p>
+        
+        <div class="buttons" style="display: flex; justify-content: center;">
+          <button class="yes" onclick="celebrate()">Yes Obviously! 🫶</button>
+          <button class="no" id="noBtn">No</button>
+        </div>
+      `;
+
+      const noBtn = document.getElementById("noBtn");
+      
+      noBtn.addEventListener("mouseover", () => {
+        const x = (Math.random() - 0.5) * 250;
+        const y = (Math.random() - 0.5) * 180;
+        noBtn.style.transform = `translate(${x}px, ${y}px) scale(0.7)`;
+      });
+
+      noBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        alert("ERROR 404: That option doesn't exist here 🫶");
+        const x = (Math.random() - 0.5) * 300;
+        const y = (Math.random() - 0.5) * 200;
+        noBtn.style.transform = `translate(${x}px, ${y}px) scale(0.5)`;
+      });
+    }
+
+    function celebrate() {
+      const card = document.getElementById("card");
+      card.innerHTML = `
+        <div class="celebration">
+          <div class="hearts">🫶 ✨ 🫶</div>
+          <h1>You're my forever valentine!</h1>
+          <p>
+            I'm so madly in love with you that I cannot wait to spend 70 more years just living life out with you no matter where it takes us.<br><br>
+            Here's to years of valentines together sunshine. ☀️🫶
+          </p>
+          <div class="hearts"> 🫶 </div>
+        </div>
+      `;
+      
+      createConfetti();
+    }
+
+    function createConfetti() {
+      const colors = ['#ffb88c', '#ffd4b3', '#ff9a9e', '#fad0c4', '#ffe8d6'];
+      const confettiCount = 60;
+      
+      for (let i = 0; i < confettiCount; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.style.position = 'fixed';
+          confetti.style.left = Math.random() * 100 + 'vw';
+          confetti.style.top = '-20px';
+          confetti.style.width = (Math.random() * 8 + 6) + 'px';
+          confetti.style.height = (Math.random() * 8 + 6) + 'px';
+          confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+          confetti.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+          confetti.style.transition = 'all 4s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+          confetti.style.zIndex = '9999';
+          confetti.style.pointerEvents = 'none';
+          confetti.style.opacity = '0.9';
+          
+          document.body.appendChild(confetti);
+          
+          requestAnimationFrame(() => {
+            confetti.style.top = '110vh';
+            confetti.style.left = (parseFloat(confetti.style.left) + (Math.random() - 0.5) * 100) + 'vw';
+            confetti.style.transform = 'rotate(' + (Math.random() * 1080) + 'deg)';
+            confetti.style.opacity = '0';
+          });
+          
+          setTimeout(() => confetti.remove(), 4000);
+        }, i * 25);
+      }
+    }
+  </script>
+</body>
+</html>
